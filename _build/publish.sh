@@ -1,42 +1,34 @@
 #!/usr/bin/env bash
-# 림팩스 사이트를 RIMPAX/rimpax-site 공개 저장소로 올리고 GitHub Pages 프리뷰를 켠다.
-# 저장소가 이미 있으면(사용자가 직접 만든 경우 포함) 푸시부터 이어서 진행한다.
-# DNS(rimpax.com)는 건드리지 않는다. CNAME.pending 상태 그대로 올린다.
+# 림팩스 사이트를 RIMPAX/geo 공개 저장소로 올리고 미리보기를 갱신한다. DNS(rimpax.com)는 건드리지 않는다.
+#
+# 배포 구조 (2026-12-02 현재 실제 상태):
+#   - 소스/작업 브랜치: main
+#   - GitHub Pages 게시 브랜치: gh-pages (main 과 같은 내용을 미러링)
+#   - Pages 주소: https://rimpax.github.io/geo/
+#   - Pickle의 GitHub 앱에는 pages=write 권한이 없어 Pages 설정을 API로 바꿀 수 없다.
+#     그래서 Pages 게시 소스는 gh-pages 이고, 내용 변경 때마다 main 과 gh-pages 둘 다 푸시한다.
+#     (Settings → Pages 에서 소스를 main /(root) 로 바꾸면 gh-pages 미러링은 필요 없어진다.)
 set -uo pipefail
-REPO="${REPO:-RIMPAX/rimpax-site}"
+REPO="${REPO:-RIMPAX/geo}"
 SRC="work/rimpax-seo-site"
 cd "$(dirname "$0")/../.." || exit 1
-
-echo "== 1. 저장소 확인/생성 =="
-if gh repo view "$REPO" >/dev/null 2>&1; then
-  echo "이미 존재: $REPO"
-else
-  gh repo create "$REPO" --public --source="$SRC" --remote=origin --push \
-    --description "림팩스컨설팅 공식 사이트 (SEO·GEO 정적 사이트)" || { echo "CREATE_FAILED"; exit 2; }
-fi
-
 cd "$SRC" || exit 1
-git remote get-url origin >/dev/null 2>&1 || git remote add origin "https://github.com/$REPO.git"
+
+echo "== 1. 현재 브랜치 =="
 git rev-parse --abbrev-ref HEAD   # main 이어야 한다
 
-echo "== 2. 푸시 =="
-git push -u origin main || { echo "PUSH_FAILED"; exit 3; }
+echo "== 2. 푸시 (main + gh-pages 미러) =="
+git push origin main || { echo "PUSH_FAILED"; exit 3; }
+git push origin main:gh-pages || { echo "GH_PAGES_PUSH_FAILED"; exit 4; }
 
-echo "== 3. GitHub Pages 활성화 (main / root) =="
-if gh api "repos/$REPO/pages" >/dev/null 2>&1; then
-  echo "Pages 이미 활성"
-else
-  gh api -X POST "repos/$REPO/pages" \
-    -f 'source[branch]=main' -f 'source[path]=/' || echo "PAGES_ENABLE_FAILED (Settings → Pages 에서 main /(root) 선택 필요)"
-fi
-gh api "repos/$REPO/pages" --jq '{status,html_url,cname,source}' 2>/dev/null
+echo "== 3. Pages 상태 =="
+gh api "repos/$REPO/pages" --jq '{status,html_url,source,cname}' 2>/dev/null
 
-echo "== 4. 빌드/응답 대기 =="
-URL="https://$(echo "$REPO" | cut -d/ -f1 | tr 'A-Z' 'a-z').github.io/$(echo "$REPO" | cut -d/ -f2)/"
-for i in $(seq 1 20); do
+echo "== 4. 응답 확인 =="
+URL="https://rimpax.github.io/geo/"
+for i in $(seq 1 12); do
   code=$(curl -s -o /dev/null -w '%{http_code}' -L --max-time 20 "$URL")
   echo "attempt $i: HTTP $code  $URL"
   [ "$code" = "200" ] && break
-  sleep 15
+  sleep 10
 done
-echo "PREVIEW_URL=$URL"
