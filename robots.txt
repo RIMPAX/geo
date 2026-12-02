@@ -1,0 +1,59 @@
+# robots.txt — 림팩스컨설팅 (https://rimpax.com/)
+# 검색엔진과 AI 검색 크롤러의 접근을 모두 허용합니다.
+
+User-agent: *
+Allow: /
+
+# --- 검색엔진 ---
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Yeti
+Allow: /
+
+User-agent: Daumoa
+Allow: /
+
+# --- AI 검색·인용 크롤러 ---
+# ChatGPT Search / OpenAI
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+# Anthropic / Claude
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+# Perplexity
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+# Google Gemini / Vertex (검색 노출과는 별개)
+User-agent: Google-Extended
+Allow: /
+
+# Apple / Common Crawl
+User-agent: Applebot
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+Sitemap: https://rimpax.com/sitemap.xml
