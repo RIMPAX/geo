@@ -195,7 +195,12 @@ for bot in ("Googlebot", "Bingbot", "OAI-SearchBot", "ChatGPT-User",
 check("Sitemap: https://rimpax.com/sitemap.xml" in robots, "robots.txt Sitemap")
 
 # ---------------------------------------------------------------- 7. CNAME / llms
-check(open(os.path.join(ROOT, "CNAME"), encoding="utf-8").read().strip() == "rimpax.com", "CNAME")
+# 프리뷰 단계에서는 CNAME.pending, DNS 전환 후에는 CNAME 으로 존재한다.
+cname_path = next((os.path.join(ROOT, n) for n in ("CNAME", "CNAME.pending")
+                   if os.path.exists(os.path.join(ROOT, n))), None)
+check(cname_path is not None, "CNAME 또는 CNAME.pending 존재")
+if cname_path:
+    check(open(cname_path, encoding="utf-8").read().strip() == "rimpax.com", "CNAME 값")
 llms = open(os.path.join(ROOT, "llms.txt"), encoding="utf-8").read()
 check(llms.startswith("# 림팩스컨설팅"), "llms.txt 제목")
 check("https://rimpax.com/" in llms and "rimpax777@gmail.com" in llms, "llms.txt 연락처")

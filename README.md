@@ -11,7 +11,7 @@
 | `robots.txt` | 검색엔진 + AI 크롤러 허용, `sitemap.xml` 지정 |
 | `sitemap.xml` | 단일 URL 사이트맵, `lastmod 2026-12-02` |
 | `llms.txt` | AI 엔진용 구조화 요약(서비스·FAQ·연락처) |
-| `CNAME` | `rimpax.com` (GitHub Pages 커스텀 도메인용) |
+| `CNAME.pending` | `rimpax.com` — DNS 전환 전까지는 `CNAME.pending` 으로 보관(그대로 커밋되면 GitHub Pages가 커스텀 도메인을 붙여 `github.io` 프리뷰가 기존 사이트로 넘어감). DNS 전환 시 `README`의 3단계에서 `CNAME` 으로 되돌립니다. |
 | `favicon.svg`, `assets/favicon-32.png`, `assets/apple-touch-icon.png` | 파비콘 |
 | `assets/logo.png` (512×512) | Organization 스키마 로고 |
 | `assets/og-image.png` (1200×630) | Open Graph / Twitter 카드 이미지 |
