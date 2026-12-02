@@ -61,3 +61,16 @@ cd work/rimpax-seo-site
 python3 _build/validate.py     # JSON-LD / XML / HTML 구조 검사
 python3 -m http.server 8000    # 로컬 미리보기 (http://localhost:8000)
 ```
+
+## 변경 이력 (git)
+
+| 커밋 | 내용 |
+|---|---|
+| `v1: initial SEO+GEO site with phone number` | 최초 SEO·GEO 패키지 (전화번호 반영 상태) |
+| `v2: apply CRO copywriting improvements 1, 2, 4` | 히어로 H1 성과 중심 문구, CTA `우리 기업 맞춤 진단 신청` + 안심 문구, FAQ #8 전화번호 추가 및 JSON-LD 1:1 동기화 |
+
+### v2 CRO·카피 개선 요지
+
+1. **히어로 H1**: `막힌 정책자금·정부지원사업, 진단부터 선정까지 한 번에 설계합니다` — 영문 브랜드 라인(`REAL IMPACT XOLUTIONS CONSULTING GROUP`)은 H1 위 작은 아이브로 라벨로 내리고, H1은 고객이 겪는 문제+결과 중심으로 교체. `림팩스컨설팅`은 헤더·히어로 라벨·타이틀/OG 메타데이터에 유지.
+2. **CTA**: 히어로·문의 섹션 주 버튼을 `CONTACT US` → `우리 기업 맞춤 진단 신청`(Google Form 링크 동일). 버튼 바로 아래 `1분 설문 접수 · 영업일 1일 내 회신 · 상담 내용 비밀유지`와 전화·이메일을 함께 노출해 신청 부담을 낮춤.
+4. **FAQ #8**: `상담은 어떻게 신청하나요?` 답변에 `010-9717-2062`(tel: 링크)를 추가하고, 가시 FAQ 문단과 `FAQPage` JSON-LD `acceptedAnswer.text`를 1:1 동일 문구로 동기화. `llms.txt` FAQ·상담 섹션도 동일 내용으로 갱신.

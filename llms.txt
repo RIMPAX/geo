@@ -69,11 +69,16 @@ BM(Business Model) 진단 및 재설계, 수익구조 최적화, B2C·B2B·B2G �
 
 바우처 사업은 정부가 중소기업·소상공인의 컨설팅, 기술, 마케팅 등 서비스 이용을 지원하고 기업이 필요한 서비스를 선택해 이용하는 제도입니다. 림팩스컨설팅은 기업의 필요와 시점에 맞는 바우처를 선별해 수요기업과 공급기업을 연결합니다.
 
+### 상담은 어떻게 신청하나요?
+
+홈페이지의 '우리 기업 맞춤 진단 신청' 버튼으로 연결되는 온라인 상담 신청서(1분 설문)로 신청하거나, 전화 010-9717-2062 또는 이메일 rimpax777@gmail.com 으로 문의하시면 됩니다. 영업일 1일 내 회신하며 상담 내용은 비밀유지됩니다. 사무실은 서울특별시 금천구 디지털로10길 37 가산아스크타워 17층에 있습니다.
+
 ## 상담
 
-- 온라인 상담 신청: https://docs.google.com/forms/d/e/1FAIpQLScqBEUL1CP4bjmVxR5LQSGMSjW3bKOBC50CtjcQjAjDb2Qu5A/viewform?pli=1
+- 온라인 상담 신청(우리 기업 맞춤 진단 신청 · 1분 설문): https://docs.google.com/forms/d/e/1FAIpQLScqBEUL1CP4bjmVxR5LQSGMSjW3bKOBC50CtjcQjAjDb2Qu5A/viewform?pli=1
 - 전화: 010-9717-2062 (+82-10-9717-2062)
 - 이메일: rimpax777@gmail.com
+- 회신 안내: 영업일 1일 내 회신 · 상담 내용 비밀유지
 
 ## 안내
 

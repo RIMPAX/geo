@@ -145,6 +145,16 @@ for typ in ("Organization", "ProfessionalService"):
     check(blk.get("telephone") == PHONE_INTL, f"JSON-LD {typ} telephone",
           str(blk.get("telephone")))
 
+# ---------------------------------------------------------------- 4c. CRO 문구
+CTA = "우리 기업 맞춤 진단 신청"
+REASSURE = "1분 설문 접수 · 영업일 1일 내 회신 · 상담 내용 비밀유지"
+check(html.count(CTA) >= 3, "CTA 문구(히어로·문의·FAQ)", f"{html.count(CTA)}곳")
+check("CONTACT US" not in html, "구 CTA 문구 제거")
+check(html.count(REASSURE) >= 2, "CTA 안심 문구(히어로·문의)", f"{html.count(REASSURE)}곳")
+check(h1 and "막힌 정책자금·정부지원사업" in h1[0] and "진단부터 선정까지" in h1[0],
+      "h1 성과 중심 문구", plain(h1[0])[:40] if h1 else "h1 없음")
+check("REAL IMPACT XOLUTIONS CONSULTING GROUP" in html, "브랜드 라벨 유지")
+
 # ---------------------------------------------------------------- 5. html balance
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link",
         "meta", "param", "source", "track", "wbr"}
@@ -190,6 +200,8 @@ llms = open(os.path.join(ROOT, "llms.txt"), encoding="utf-8").read()
 check(llms.startswith("# 림팩스컨설팅"), "llms.txt 제목")
 check("https://rimpax.com/" in llms and "rimpax777@gmail.com" in llms, "llms.txt 연락처")
 check(PHONE_DISPLAY in llms, "llms.txt 전화번호", PHONE_DISPLAY)
+check(CTA in llms, "llms.txt CTA 문구")
+check(REASSURE in html and "영업일 1일 내 회신" in llms, "llms.txt 회신 안내")
 
 # ---------------------------------------------------------------- report
 print(f"PASS {len(ok)} / FAIL {len(fail)}\n")

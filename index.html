@@ -128,10 +128,8 @@
   .hero::after{content:"";position:absolute;right:-12%;top:-28%;width:70vw;max-width:900px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(242,107,29,.28) 0%,rgba(242,107,29,.08) 42%,transparent 68%);pointer-events:none}
   .hero .container{position:relative;z-index:1}
   .hero-grid{display:grid;grid-template-columns:1.03fr .97fr;gap:clamp(36px,5.5vw,76px);align-items:center;padding:clamp(56px,8vw,100px) 0 clamp(44px,5.5vw,68px)}
-  .hero-brand{display:block;font-size:12.5px;font-weight:700;letter-spacing:.3em;color:#AAC2E7;margin-bottom:clamp(22px,2.4vw,30px);text-transform:uppercase}
-  .hero-title{font-family:var(--display);color:#fff;font-weight:800;font-size:clamp(40px,5.4vw,72px);line-height:.98;letter-spacing:-.038em;margin:0}
-  .hero-title .line{display:block}
-  .hero-title em{font-style:normal;color:var(--orange-400)}
+  .hero-brand{display:block;margin:0 0 clamp(16px,2vw,24px);font-size:12px;font-weight:700;letter-spacing:.14em;color:#AAC2E7;text-transform:uppercase}
+  .hero-title{font-family:var(--sans);color:#fff;font-weight:800;font-size:clamp(24px,2.5vw,32px);line-height:1.42;letter-spacing:-.035em;margin:0;word-break:keep-all}
   .hero-rule{width:74px;height:4px;background:var(--orange);margin:clamp(26px,3vw,36px) 0 0}
   .hero-tagline{margin-top:18px;font-size:clamp(14px,1.2vw,16px);font-weight:600;color:#C8D9F1;letter-spacing:.01em}
   .hero-panel{position:relative;padding-left:clamp(0px,2.6vw,36px)}
@@ -139,7 +137,10 @@
   .hero-panel h2{color:#fff;font-size:clamp(20px,1.75vw,26px);font-weight:700;line-height:1.5;letter-spacing:-.02em}
   .hero-panel p{margin-top:16px;color:#C2D3EC;font-size:15.5px;line-height:1.9}
   .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-  .hero-note{margin-top:14px;font-size:12.5px;color:#A6BDDD}
+  .hero-note{margin-top:16px;font-size:13px;font-weight:600;color:#CBDBF2}
+  .hero-contact{margin-top:8px;font-size:12.5px;color:#A6BDDD}
+  .hero-contact a{color:#DCE8F9;font-weight:600;text-decoration:underline;text-decoration-color:rgba(255,255,255,.4);text-underline-offset:3px}
+  .hero-contact a:hover{color:#FFB27F}
   .hero-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
   .chip{border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:6px 14px;font-size:12.5px;font-weight:600;color:#D6E3F6;background:rgba(255,255,255,.04)}
 
@@ -246,6 +247,10 @@
   .contact h2{color:#fff;font-size:clamp(28px,3.7vw,44px)}
   .contact .lead{color:#C4D5EE;margin-top:18px}
   .contact-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .contact-note{margin-top:16px;font-size:13px;font-weight:600;color:#CBDBF2}
+  .contact-note--sub{margin-top:8px;font-size:12.5px;font-weight:500;color:#A9C0E2}
+  .contact-note a{color:#DCE8F9;font-weight:600;text-decoration:underline;text-decoration-color:rgba(255,255,255,.4);text-underline-offset:3px}
+  .contact-note a:hover{color:var(--orange-400)}
   .contact-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:var(--radius);padding:clamp(24px,3vw,34px);backdrop-filter:blur(6px)}
   .contact-card dl{display:grid;gap:20px}
   .contact-card dt{font-size:11px;font-weight:800;letter-spacing:.18em;color:#9DB8DE;text-transform:uppercase}
@@ -309,8 +314,8 @@
     .container{width:min(1180px,100% - 36px)}
     .header-inner{height:68px;gap:12px}
     .header-actions .btn{padding:10px 14px;font-size:13.5px}
-    .hero-title{font-size:clamp(34px,10.4vw,52px)}
-    .hero-brand{font-size:10.5px;letter-spacing:.22em}
+    .hero-title{font-size:clamp(21px,5.8vw,25px);line-height:1.45}
+    .hero-brand{font-size:10.5px;letter-spacing:.1em}
     .hero-actions .btn{flex:1 1 auto}
     .hero-band ul{grid-template-columns:1fr}
     .hero-band li:nth-child(even) a{padding-left:8px}
@@ -543,7 +548,7 @@
       "name": "상담은 어떻게 신청하나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "홈페이지의 CONTACT US 버튼으로 연결되는 온라인 상담 신청서로 신청하거나, 이메일 rimpax777@gmail.com 으로 문의하시면 됩니다. 사무실은 서울특별시 금천구 디지털로10길 37 가산아스크타워 17층에 있습니다."
+        "text": "홈페이지의 '우리 기업 맞춤 진단 신청' 버튼으로 연결되는 온라인 상담 신청서(1분 설문)로 신청하거나, 전화 010-9717-2062 또는 이메일 rimpax777@gmail.com 으로 문의하시면 됩니다. 영업일 1일 내 회신하며 상담 내용은 비밀유지됩니다. 사무실은 서울특별시 금천구 디지털로10길 37 가산아스크타워 17층에 있습니다."
       }
     }
   ]
@@ -603,12 +608,8 @@
     <div class="container">
       <div class="hero-grid">
         <div class="hero-main">
-          <h1 class="hero-title" id="hero-title">
-            <span class="hero-brand">림팩스컨설팅 · RIMPAX CONSULTING GROUP</span>
-            <span class="line">REAL IMPACT</span>
-            <span class="line">XOLUTIONS</span>
-            <span class="line"><em>CONSULTING GROUP</em></span>
-          </h1>
+          <p class="hero-brand">림팩스컨설팅 · REAL IMPACT XOLUTIONS CONSULTING GROUP</p>
+          <h1 class="hero-title" id="hero-title">막힌 정책자금·정부지원사업,<br>진단부터 선정까지 한 번에 설계합니다</h1>
           <div class="hero-rule" aria-hidden="true"></div>
           <p class="hero-tagline">중소기업 정책자금 · 정부지원사업 · 경영컨설팅</p>
         </div>
@@ -617,13 +618,14 @@
           <h2>정직과 실행의 이름, 림팩스컨설팅</h2>
           <p>림팩스는 단편적 문제 해결이 아닌 기업의 지속 가능성을 우선합니다. 정직한 진단, 실행 중심 해법, 그리고 성과에 대한 집요한 집착이 림팩스만의 차별성입니다.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLScqBEUL1CP4bjmVxR5LQSGMSjW3bKOBC50CtjcQjAjDb2Qu5A/viewform?pli=1" target="_blank" rel="noopener noreferrer">CONTACT US
+            <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLScqBEUL1CP4bjmVxR5LQSGMSjW3bKOBC50CtjcQjAjDb2Qu5A/viewform?pli=1" target="_blank" rel="noopener noreferrer">우리 기업 맞춤 진단 신청
               <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
               <span class="sr-only">상담 신청서 열기 (새 창)</span>
             </a>
             <a class="btn btn-outline-light" href="#services">전문영역 보기</a>
           </div>
-          <p class="hero-note">상담은 온라인 신청서로 접수됩니다 · rimpax777@gmail.com</p>
+          <p class="hero-note">1분 설문 접수 · 영업일 1일 내 회신 · 상담 내용 비밀유지</p>
+          <p class="hero-contact">전화 <a href="tel:010-9717-2062">010-9717-2062</a> · 이메일 <a href="mailto:rimpax777@gmail.com">rimpax777@gmail.com</a></p>
           <ul class="hero-chips" aria-label="전문 분야">
             <li class="chip">BM 경영컨설팅</li>
             <li class="chip">IP · 인증</li>
@@ -994,7 +996,7 @@
 
         <div class="faq-item">
           <h3><span class="q" aria-hidden="true">Q.</span><span>상담은 어떻게 신청하나요?</span></h3>
-          <p>홈페이지의 CONTACT US 버튼으로 연결되는 온라인 상담 신청서로 신청하거나, 이메일 <a href="mailto:rimpax777@gmail.com">rimpax777@gmail.com</a> 으로 문의하시면 됩니다. 사무실은 서울특별시 금천구 디지털로10길 37 가산아스크타워 17층에 있습니다.</p>
+          <p>홈페이지의 '우리 기업 맞춤 진단 신청' 버튼으로 연결되는 온라인 상담 신청서(1분 설문)로 신청하거나, 전화 <a href="tel:010-9717-2062">010-9717-2062</a> 또는 이메일 <a href="mailto:rimpax777@gmail.com">rimpax777@gmail.com</a> 으로 문의하시면 됩니다. 영업일 1일 내 회신하며 상담 내용은 비밀유지됩니다. 사무실은 서울특별시 금천구 디지털로10길 37 가산아스크타워 17층에 있습니다.</p>
         </div>
       </div>
     </div>
@@ -1009,12 +1011,14 @@
           <h2 id="contact-title">다음 성공의 주인공이 되십시오</h2>
           <p class="lead">지금의 고민을 한 줄로 남겨 주시면, 실행 가능한 다음 단계부터 함께 정리하겠습니다.</p>
           <div class="contact-actions">
-            <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLScqBEUL1CP4bjmVxR5LQSGMSjW3bKOBC50CtjcQjAjDb2Qu5A/viewform?pli=1" target="_blank" rel="noopener noreferrer">CONTACT US · 상담 신청하기
+            <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLScqBEUL1CP4bjmVxR5LQSGMSjW3bKOBC50CtjcQjAjDb2Qu5A/viewform?pli=1" target="_blank" rel="noopener noreferrer">우리 기업 맞춤 진단 신청
               <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
               <span class="sr-only">(새 창)</span>
             </a>
             <a class="btn btn-outline-light" href="mailto:rimpax777@gmail.com">이메일로 문의</a>
           </div>
+          <p class="contact-note">1분 설문 접수 · 영업일 1일 내 회신 · 상담 내용 비밀유지</p>
+          <p class="contact-note contact-note--sub">전화 <a href="tel:010-9717-2062">010-9717-2062</a> · 이메일 <a href="mailto:rimpax777@gmail.com">rimpax777@gmail.com</a></p>
         </div>
 
         <div class="contact-card">
